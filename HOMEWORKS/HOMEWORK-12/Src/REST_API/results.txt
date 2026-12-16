@@ -1,0 +1,384 @@
+
+============================================================
+1. Get all students
+Method: GET
+URL: http://127.0.0.1:5000/students
+Request body: None
+Status code: 200
+Response:
+[]
+Test: PASS
+
+============================================================
+2.1 Create first student
+Method: POST
+URL: http://127.0.0.1:5000/students
+Request body: {'first_name': 'Ivan', 'last_name': 'Koval', 'age': 20}
+Status code: 201
+Response:
+{
+    "age": 20,
+    "first_name": "Ivan",
+    "id": 1,
+    "last_name": "Koval"
+}
+Test: PASS
+
+============================================================
+2.2 Create second student
+Method: POST
+URL: http://127.0.0.1:5000/students
+Request body: {'first_name': 'Olena', 'last_name': 'Koval', 'age': 21}
+Status code: 201
+Response:
+{
+    "age": 21,
+    "first_name": "Olena",
+    "id": 2,
+    "last_name": "Koval"
+}
+Test: PASS
+
+============================================================
+2.3 Create third student
+Method: POST
+URL: http://127.0.0.1:5000/students
+Request body: {'first_name': 'Petro', 'last_name': 'Shevchenko', 'age': 22}
+Status code: 201
+Response:
+{
+    "age": 22,
+    "first_name": "Petro",
+    "id": 3,
+    "last_name": "Shevchenko"
+}
+Test: PASS
+
+============================================================
+3. Get all students
+Method: GET
+URL: http://127.0.0.1:5000/students
+Request body: None
+Status code: 200
+Response:
+[
+    {
+        "age": 20,
+        "first_name": "Ivan",
+        "id": 1,
+        "last_name": "Koval"
+    },
+    {
+        "age": 21,
+        "first_name": "Olena",
+        "id": 2,
+        "last_name": "Koval"
+    },
+    {
+        "age": 22,
+        "first_name": "Petro",
+        "id": 3,
+        "last_name": "Shevchenko"
+    }
+]
+Test: PASS
+
+============================================================
+4. Update second student age
+Method: PATCH
+URL: http://127.0.0.1:5000/students/2
+Request body: {'age': 25}
+Status code: 200
+Response:
+{
+    "age": 25,
+    "first_name": "Olena",
+    "id": 2,
+    "last_name": "Koval"
+}
+Test: PASS
+
+============================================================
+5. Get second student
+Method: GET
+URL: http://127.0.0.1:5000/students/2
+Request body: None
+Status code: 200
+Response:
+{
+    "age": 25,
+    "first_name": "Olena",
+    "id": 2,
+    "last_name": "Koval"
+}
+Test: PASS
+
+============================================================
+6. Update third student
+Method: PUT
+URL: http://127.0.0.1:5000/students/3
+Request body: {'first_name': 'Andrii', 'last_name': 'Bondar', 'age': 24}
+Status code: 200
+Response:
+{
+    "age": 24,
+    "first_name": "Andrii",
+    "id": 3,
+    "last_name": "Bondar"
+}
+Test: PASS
+
+============================================================
+7. Get third student
+Method: GET
+URL: http://127.0.0.1:5000/students/3
+Request body: None
+Status code: 200
+Response:
+{
+    "age": 24,
+    "first_name": "Andrii",
+    "id": 3,
+    "last_name": "Bondar"
+}
+Test: PASS
+
+============================================================
+8. Get all students
+Method: GET
+URL: http://127.0.0.1:5000/students
+Request body: None
+Status code: 200
+Response:
+[
+    {
+        "age": 20,
+        "first_name": "Ivan",
+        "id": 1,
+        "last_name": "Koval"
+    },
+    {
+        "age": 25,
+        "first_name": "Olena",
+        "id": 2,
+        "last_name": "Koval"
+    },
+    {
+        "age": 24,
+        "first_name": "Andrii",
+        "id": 3,
+        "last_name": "Bondar"
+    }
+]
+Test: PASS
+
+============================================================
+9. Delete first student
+Method: DELETE
+URL: http://127.0.0.1:5000/students/1
+Request body: None
+Status code: 200
+Response:
+{
+    "id": 1,
+    "message": "Student successfully deleted"
+}
+Test: PASS
+
+============================================================
+10. Get all students
+Method: GET
+URL: http://127.0.0.1:5000/students
+Request body: None
+Status code: 200
+Response:
+[
+    {
+        "age": 25,
+        "first_name": "Olena",
+        "id": 2,
+        "last_name": "Koval"
+    },
+    {
+        "age": 24,
+        "first_name": "Andrii",
+        "id": 3,
+        "last_name": "Bondar"
+    }
+]
+Test: PASS
+
+============================================================
+11. Search by last name
+Method: GET
+URL: http://127.0.0.1:5000/students?last_name=Koval
+Request body: None
+Status code: 200
+Response:
+[
+    {
+        "age": 25,
+        "first_name": "Olena",
+        "id": 2,
+        "last_name": "Koval"
+    }
+]
+Test: PASS
+
+============================================================
+12. Get deleted student
+Method: GET
+URL: http://127.0.0.1:5000/students/1
+Request body: None
+Status code: 404
+Response:
+{
+    "error": "Student not found"
+}
+Test: PASS
+
+============================================================
+13. Search unknown last name
+Method: GET
+URL: http://127.0.0.1:5000/students?last_name=UnknownSurname
+Request body: None
+Status code: 404
+Response:
+{
+    "error": "Students not found"
+}
+Test: PASS
+
+============================================================
+14. POST with empty body
+Method: POST
+URL: http://127.0.0.1:5000/students
+Request body: {}
+Status code: 400
+Response:
+{
+    "error": "Request body must contain JSON fields"
+}
+Test: PASS
+
+============================================================
+15. POST with missing fields
+Method: POST
+URL: http://127.0.0.1:5000/students
+Request body: {'first_name': 'Test'}
+Status code: 400
+Response:
+{
+    "error": "Missing fields: age, last_name"
+}
+Test: PASS
+
+============================================================
+16. POST with unknown field
+Method: POST
+URL: http://127.0.0.1:5000/students
+Request body: {'first_name': 'Test', 'last_name': 'Test', 'age': 20, 'email': 'test@example.com'}
+Status code: 400
+Response:
+{
+    "error": "Unknown fields: email"
+}
+Test: PASS
+
+============================================================
+17. PUT with missing fields
+Method: PUT
+URL: http://127.0.0.1:5000/students/2
+Request body: {'age': 30}
+Status code: 400
+Response:
+{
+    "error": "Missing fields: first_name, last_name"
+}
+Test: PASS
+
+============================================================
+18. PUT with empty body
+Method: PUT
+URL: http://127.0.0.1:5000/students/2
+Request body: {}
+Status code: 400
+Response:
+{
+    "error": "Request body must contain JSON fields"
+}
+Test: PASS
+
+============================================================
+19. PUT with unknown field
+Method: PUT
+URL: http://127.0.0.1:5000/students/2
+Request body: {'email': 'test@example.com'}
+Status code: 400
+Response:
+{
+    "error": "Unknown fields: email"
+}
+Test: PASS
+
+============================================================
+20. PATCH with unknown field
+Method: PATCH
+URL: http://127.0.0.1:5000/students/2
+Request body: {'first_name': 'Test'}
+Status code: 400
+Response:
+{
+    "error": "Unknown fields: first_name"
+}
+Test: PASS
+
+============================================================
+21. PATCH with empty body
+Method: PATCH
+URL: http://127.0.0.1:5000/students/2
+Request body: {}
+Status code: 400
+Response:
+{
+    "error": "Request body must contain JSON fields"
+}
+Test: PASS
+
+============================================================
+22. PUT with unknown ID
+Method: PUT
+URL: http://127.0.0.1:5000/students/1
+Request body: {'first_name': 'Test', 'last_name': 'Test', 'age': 20}
+Status code: 404
+Response:
+{
+    "error": "Student not found"
+}
+Test: PASS
+
+============================================================
+23. PATCH with unknown ID
+Method: PATCH
+URL: http://127.0.0.1:5000/students/1
+Request body: {'age': 30}
+Status code: 404
+Response:
+{
+    "error": "Student not found"
+}
+Test: PASS
+
+============================================================
+24. DELETE with unknown ID
+Method: DELETE
+URL: http://127.0.0.1:5000/students/1
+Request body: None
+Status code: 404
+Response:
+{
+    "error": "Student not found"
+}
+Test: PASS
+
+ALL TESTS PASSED SUCCESSFULLY!
