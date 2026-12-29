@@ -1,0 +1,26 @@
+
+# Віртуальне середовище Python
+.venv/
+venv/
+
+# Налаштування IDE
+.idea/
+.vscode/
+
+# Службові файли Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Файли Git
+.git/
+.gitignore
+
+# Скріншоти та результати тестування
+screenshots/
+results.txt
+test_requests.py
+
+# Службові файли Docker
+Dockerfile
+.dockerignore
